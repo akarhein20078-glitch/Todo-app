@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+  <div th:replace="~{includes/partials :: head}"></div>
+  <body>
+    <div th:replace="~{includes/navbar :: nav}"></div>
+    <div class="container">
+      <div class="col-md-6 offset-md-3">
+        <div class="d-flex justify-content-between align-item-center">
+          <h3 class="mt-5 mb-2">Todos</h3>
+          <div class="d-flex">
+            <div class="dropdown d-flex me-2">
+              <button
+                class="btn btn-secondary dropdown-toggle mt-5 mb-2"
+                type="button"
+                data-bs-toggle="dropdown"
+              >
+                Filter
+              </button>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="/todos">All</a></li>
+                <li>
+                  <a class="dropdown-item" href="/todos/filter/true"
+                    >Completed</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/todos/filter/false"
+                    >Uncompleted</a
+                  >
+                </li>
+              </ul>
+            </div>
+            <span class="mt-5 mb-2">
+              <a href="/todos/add" class="btn btn-success">
+                <i class="fa fa-plus"></i> Add
+              </a>
+            </span>
+          </div>
+        </div>
+        <th:block th:each="todo : ${todos}">
+          <div class="card mb-2">
+            <div class="card-body">
+              <div class="row">
+                <div class="col-md-9">
+                  <span th:text="${todo.title}">Default</span>
+                </div>
+                <div class="col-md-3 d-flex justify-content-end">
+                  <a
+                    th:href="@{/todos/toggle/{id}(id=${todo.id})}"
+                    class="btn btn-sm me-2"
+                    th:classappend="${not todo.completed ? 'btn-success' : 'btn-secondary'}"
+                  >
+                    <i class="fa fa-check"></i>
+                  </a>
+                  <a
+                    th:href="@{/todos/edit/{id}(id=${todo.id})}"
+                    class="btn btn-sm btn-warning me-2"
+                  >
+                    <i class="fa fa-edit"></i>
+                  </a>
+                  <a
+                    th:href="@{/todos/drop/{id}(id=${todo.id})}"
+                    class="btn btn-sm btn-danger me-2"
+                  >
+                    <i class="fa fa-trash"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </th:block>
+      </div>
+    </div>
+    <div th:replace="~{includes/partials :: footer}"></div>
+  </body>
+</html>
